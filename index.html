@@ -1,200 +1,123 @@
 <!DOCTYPE html>
-<!--
-    Plain-Academic by Vasilios Mavroudis
-    Released under the Simplified BSD License/FreeBSD (2-clause) License.
-    https://github.com/mavroudisv/plain-academic
--->
-
 <html lang="en">
 <head>
     <title>Chufan Gao</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <style>
-    body {
-        font-size: 1em;
-        color: #333;
-        /* font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; */
-        font-family: "Georgia", sans-serif;
-        background: #ffffff;
-    }
-    .img-max {
-      max-width: 60%;
-    }
-    .background {
-        /* z-index:-5; */
-        /* position: relative; */
-        background-color: #ffffff;
-        opacity: 0.2;
-        background-image:  linear-gradient(#cfcfcf 2px, transparent 2px), linear-gradient(90deg, #cfcfcf 2px, transparent 2px), linear-gradient(#cfcfcf 1px, transparent 1px), linear-gradient(90deg, #cfcfcf 1px, #ffffff 1px);
-        background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px;
-        background-position: -2px -2px, -2px -2px, -1px -1px, -1px -1px;    
-    }
-
-    /* $thumbnail-padding: 10.25rem; */
-
-    body.night-mode {
-        background: #111;
-        color: #ddd;
-    }
-    body.night-mode .background {
-        background-color: #111;
-        background-image:  linear-gradient(#333 2px, transparent 2px), linear-gradient(90deg, #333 2px, transparent 2px), linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, #111 1px);
-    }
-    body.night-mode .link-primary {
-        color: #6ea8fe;
-    }
-  </style>
+    <meta name="color-scheme" content="light dark">
+    <style>
+        :root {
+            --bg: #ffffff; --text: #24292f; --muted: #5b6570; --line: #e3e6ea;
+            --link: #0b57d0; --accent: #0b57d0; --on-accent: #ffffff;
+        }
+        :root.night {
+            --bg: #111417; --text: #e3e6ea; --muted: #a3acb6; --line: #2b3138;
+            --link: #8ab4f8; --accent: #8ab4f8; --on-accent: #0b1b33;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 1.0625rem;
+            line-height: 1.6;
+            overflow-wrap: break-word;
+        }
+        main {
+            max-width: 42rem;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 6vw, 4rem) 1.25rem 3rem;
+        }
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        header { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+        header img { width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; }
+        h1 { margin: 0; font-size: clamp(2rem, 8vw, 2.75rem); line-height: 1.1; }
+        header p { margin: 0.35rem 0 0; color: var(--muted); }
+        h2 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
+        .scholar {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            margin-top: 0.5rem; padding: 0.65rem 1.1rem;
+            background: var(--accent); color: var(--on-accent);
+            border-radius: 0.5rem; font-weight: 600;
+        }
+        .links {
+            display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
+            margin: 1.25rem 0 0; padding: 0; list-style: none;
+        }
+        .links a { display: inline-flex; align-items: center; gap: 0.4rem; }
+        svg { width: 1.25em; height: 1.25em; flex: none; }
+        .contact { color: var(--muted); }
+        .misc { padding-left: 1.25rem; margin: 0; }
+        .misc li { margin-top: 0.5rem; }
+        #night-toggle {
+            position: absolute; top: 0.75rem; right: 0.75rem;
+            width: 2.5rem; height: 2.5rem; font-size: 1.1rem;
+            background: none; border: 1px solid var(--line); border-radius: 50%; cursor: pointer;
+        }
+    </style>
+    <script>
+        (function () {
+            var saved = localStorage.getItem('nightMode');
+            var night = saved ? saved === 'on' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('night', night);
+        })();
+    </script>
 </head>
 <body>
 
-<!-- add background to back -->
-<div class="background" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></div>
+<button id="night-toggle" type="button" aria-label="Toggle night mode">🌙</button>
 
-<!-- Navigation -->
-
-<nav class="navbar navbar-expand-lg fixed-top bg-dark" data-bs-theme="dark">
-    <div class="container-fluid">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mb-2 mb-lg-0 ms-5 ps-5">
-                <li class="nav-item">
-                    <a style="color: #ffffff;" class="nav-link" aria-current="page" href="index.html">About </a>
-                </li>
-                <li class="nav-item">
-                    <a style="color: #ffffff;" class="nav-link" href="#miscellaneous">Miscellaneous</a>
-                </li>
-            </ul>
-            <button id="night-toggle" type="button" class="btn btn-sm btn-outline-light ms-auto me-3" aria-label="Toggle night mode">🌙</button>
+<main>
+    <header>
+        <img src="id.jpeg" alt="Photo of Chufan Gao">
+        <div>
+            <h1>Chufan Gao</h1>
+            <p>Research Scientist, Google Health AI</p>
         </div>
-    </div>
-</nav>
+    </header>
 
+    <p>
+        Hello! I am a Research Scientist at <b>Google Health AI</b>. My focus area is primarily LLMs for Healthcare. I am also broadly interested in LLM training, domain adaptation, and synthetic data generation.
+    </p>
+    <p>
+        My PhD is/was at <b>University of Illinois Urbana-Champaign</b> advised by <a href="https://sunlab.org/">Professor Jimeng Sun</a>. I did my Masters advised by <a href="https://www.ri.cmu.edu/ri-faculty/artur-w-dubrawski/">Professor Artur Dubrawski</a> at <b>Carnegie Mellon University</b> as a part of <a href="https://autonlab.org/">AutonLab</a> (Masters thesis: <a href="https://publications.ri.cmu.edu/addressing-time-series-signal-quality-in-healthcare-data">Addressing Time-series Signal Quality in Healthcare Data</a>).
+    </p>
 
-<!-- Page Content -->
-<div class="container">
-    <div class="row">
-        <!-- Sidebar -->
-        <div class="col-md-4 mt-5" id="about">
+    <a class="scholar" href="https://scholar.google.com/citations?user=rBlZICgAAAAJ&hl=en&inst=17953555581762502877">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.5842 3.09053C11.8483 2.96982 12.1517 2.96982 12.4158 3.09053L22.4158 7.66195C22.7717 7.82467 23 8.18006 23 8.57143C23 8.96279 22.7717 9.31819 22.4158 9.4809L20 10.5853V16.4469C20 16.648 19.9495 16.8682 19.8221 17.0728C19.4914 17.6042 17.1726 21 12 21C6.82744 21 4.50856 17.6042 4.17785 17.0728C4.0505 16.8682 4 16.648 4 16.4469V10.5853L1.58424 9.4809C1.2283 9.31819 1 8.96279 1 8.57143C1 8.18006 1.2283 7.82467 1.58424 7.66195L11.5842 3.09053ZM6 11.4995V16.1994C6.48987 16.8789 8.31354 19 12 19C15.6865 19 17.5101 16.8789 18 16.1994V11.4995L12.4158 14.0523C12.1517 14.173 11.8483 14.173 11.5842 14.0523L6 11.4995ZM4.40524 8.57143L5.41576 9.03338L12 12.0433L18.5842 9.03338L19.5948 8.57143L12 5.09954L4.40524 8.57143ZM23.5 11.5C23.5 12.3284 22.8284 13 22 13C21.1716 13 20.5 12.3284 20.5 11.5C20.5 10.6716 21.1716 10 22 10C22.8284 10 23.5 10.6716 23.5 11.5ZM23 14.5C23 13.9477 22.5523 13.5 22 13.5C21.4477 13.5 21 13.9477 21 14.5V20C21 20.5523 21.4477 21 22 21C22.5523 21 23 20.5523 23 20V14.5Z"></path></svg>
+        Publications on Google Scholar
+    </a>
 
-            <!-- Contact Info on the Sidebar -->
-            <img style="display:block; margin-left: auto; margin-right: auto; margin-top: 2em;" class="img-fluid img-thumbnail img-max" src="id.jpeg" alt=""><br>
+    <ul class="links">
+        <li><a href="https://github.com/chufangao/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"> <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/> </svg> GitHub</a></li>
+        <li><a href="https://twitter.com/chufangao"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"> <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"/> </svg> Twitter</a></li>
+        <li><a href="https://www.linkedin.com/in/chufangao/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"> <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/> </svg> LinkedIn</a></li>
+        <li><a href="https://medium.com/@gaoandy1445"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"> <path d="M9.025 8c0 2.485-2.02 4.5-4.513 4.5A4.506 4.506 0 0 1 0 8c0-2.486 2.02-4.5 4.512-4.5A4.506 4.506 0 0 1 9.025 8m4.95 0c0 2.34-1.01 4.236-2.256 4.236S9.463 10.339 9.463 8c0-2.34 1.01-4.236 2.256-4.236S13.975 5.661 13.975 8M16 8c0 2.096-.355 3.795-.794 3.795-.438 0-.793-1.7-.793-3.795 0-2.096.355-3.795.794-3.795.438 0 .793 1.699.793 3.795"/> </svg> Medium</a></li>
+    </ul>
+    <p class="contact">To get in touch, send me a message on <a href="https://www.linkedin.com/in/chufangao/">LinkedIn</a>.</p>
 
-            <div>
-                <!-- <div style="font-family: 'Oswald', sans-serif; font-size: 32px;"><b>Chufan Gao</b></div> -->
-                <div style="font-family: 'Georgia', sans-serif; font-size: 4em;"><b>Chufan Gao</b></div>
-                <p><br>To get in touch, send me a message on
-                    <a href="https://www.linkedin.com/in/chufangao/" class="link-primary link-underline-opacity-0">LinkedIn</a>.</p>
-            </div>
-            <!-- Links on the Sidebar -->
-            <div class="mt-3">
-                <dd><a style="font-size: 1.1em" href="https://scholar.google.com/citations?user=rBlZICgAAAAJ&hl=en&inst=17953555581762502877" class="link-primary link-underline-opacity-0">
-                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.5842 3.09053C11.8483 2.96982 12.1517 2.96982 12.4158 3.09053L22.4158 7.66195C22.7717 7.82467 23 8.18006 23 8.57143C23 8.96279 22.7717 9.31819 22.4158 9.4809L20 10.5853V16.4469C20 16.648 19.9495 16.8682 19.8221 17.0728C19.4914 17.6042 17.1726 21 12 21C6.82744 21 4.50856 17.6042 4.17785 17.0728C4.0505 16.8682 4 16.648 4 16.4469V10.5853L1.58424 9.4809C1.2283 9.31819 1 8.96279 1 8.57143C1 8.18006 1.2283 7.82467 1.58424 7.66195L11.5842 3.09053ZM6 11.4995V16.1994C6.48987 16.8789 8.31354 19 12 19C15.6865 19 17.5101 16.8789 18 16.1994V11.4995L12.4158 14.0523C12.1517 14.173 11.8483 14.173 11.5842 14.0523L6 11.4995ZM4.40524 8.57143L5.41576 9.03338L12 12.0433L18.5842 9.03338L19.5948 8.57143L12 5.09954L4.40524 8.57143ZM23.5 11.5C23.5 12.3284 22.8284 13 22 13C21.1716 13 20.5 12.3284 20.5 11.5C20.5 10.6716 21.1716 10 22 10C22.8284 10 23.5 10.6716 23.5 11.5ZM23 14.5C23 13.9477 22.5523 13.5 22 13.5C21.4477 13.5 21 13.9477 21 14.5V20C21 20.5523 21.4477 21 22 21C22.5523 21 23 20.5523 23 20V14.5Z"></path></svg>
-                    Google Scholar</a></dd>
-                <dd><a style="font-size: 1.1em" href="https://github.com/chufangao/" class="link-primary link-underline-opacity-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-                      </svg>
-                      GitHub</a></dd>
-                <dd><a style="font-size: 1.1em" href="https://twitter.com/chufangao" class="link-primary link-underline-opacity-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-twitter" viewBox="0 0 16 16">
-                        <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"/>
-                      </svg>
-                      Twitter</a></dd>
-                <dd><a style="font-size: 1.1em" href="https://www.linkedin.com/in/chufangao/" class="link-primary link-underline-opacity-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
-                        <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
-                      </svg>
-                      Linkedin</a></dd>
-                <dd><a style="font-size: 1.1em" href="https://medium.com/@gaoandy1445" class="link-primary link-underline-opacity-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-medium" viewBox="0 0 16 16">
-                        <path d="M9.025 8c0 2.485-2.02 4.5-4.513 4.5A4.506 4.506 0 0 1 0 8c0-2.486 2.02-4.5 4.512-4.5A4.506 4.506 0 0 1 9.025 8m4.95 0c0 2.34-1.01 4.236-2.256 4.236S9.463 10.339 9.463 8c0-2.34 1.01-4.236 2.256-4.236S13.975 5.661 13.975 8M16 8c0 2.096-.355 3.795-.794 3.795-.438 0-.793-1.7-.793-3.795 0-2.096.355-3.795.794-3.795.438 0 .793 1.699.793 3.795"/>
-                      </svg>
-                      Medium Articles</a></dd>
-            </div>
-
-        </div>
-        <!-- Entries Column -->
-        <!-- <div class="col-md-6 mt-3" style="height: 100vh;"> -->
-        <div class="col-md-8 mt-5">
-
-            <!-- Main Image -->
-
-            <div style="margin-top: 2em; text-align:justify; font-size: 1.2em">
-                <p>
-                    Hello! I am a Research Scientist at <b>Google Health AI</b>. My focus area is primarily LLMs for Healthcare. 
-                    I am also broadly interested in LLM training, domain adaptation, and synthetic data generation.
-                    <br><br>
-                    My PhD is/was at <b>University of Illinois Urbana-Champaign</b> advised by
-                    <a href="https://sunlab.org/" class="link-primary link-underline-opacity-0">Professor Jimeng Sun</a>. 
-                    I did my Masters advised by 
-                    <a href="https://www.ri.cmu.edu/ri-faculty/artur-w-dubrawski/" class="link-primary link-underline-opacity-0">Professor Artur Dubrawski</a>
-                    at <b>Carnegie Mellon University</b> as a part of 
-                    <a href="https://autonlab.org/" class="link-primary link-underline-opacity-0">AutonLab</a> (Masters thesis: <a href="https://publications.ri.cmu.edu/addressing-time-series-signal-quality-in-healthcare-data" class="link-primary link-underline-opacity-0">Addressing Time-series Signal Quality in Healthcare Data</a>).
-                    <br><br>
-                </p>
-            </div>
-
-            <h2 id="miscellaneous">Miscellaneous</h2>
-            <ul>
-                <li>
-                    <a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" class="link-primary link-underline-opacity-0">
-                        Google Research blog post on Model Specializer
-                    </a>
-                </li>
-                <li>
-                    <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" class="link-primary link-underline-opacity-0">
-                        Google Research blog post on MedGemma 2
-                    </a>
-                </li>
-                <li>
-                    <a href="https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/" class="link-primary link-underline-opacity-0">
-                        Google Research blog post on MedGemma 1.5
-                    </a>
-                </li>
-                <li>
-                    <a href="https://doi.org/10.7771/2158-4052.1699" class="link-primary link-underline-opacity-0">
-                        "Alumni Spotlight: Chufan Gao,"
-                    </a>
-                    The Journal of Purdue Undergraduate Research: Vol. 13, Article 52.
-                </li>
-                <li>
-                    <a href="pages/1.html" class="link-primary link-underline-opacity-0">Fractal tree generation:</a>
-                    I limited it to 50 trees for crashing reasons. Much thanks to <a href="https://euranofshin.github.io/" class="link-primary link-underline-opacity-0">Eura Shin (PhD Student @ Harvard!) </a> for the base tree generation code!
-                </li>
-                <li>
-                    <a href="https://chufangao.github.io/ChowTime/" class="link-primary link-underline-opacity-0">ChowTime</a> Vibe coded restaurant sim.
-                </li>
-            </ul>
-
-
-
-        </div>
-    </div>
-</div>
-</div>
-<!-- /.container -->
-
-<!-- Other people may like it too! -->
-<a style="color:#b5bec9;font-size:0.8em; float:right;" href="https://github.com/mavroudisv/plain-academic">Plain Academic</a>
+    <h2 id="miscellaneous">Miscellaneous</h2>
+    <ul class="misc">
+        <li><a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/">Google Research blog post on Model Specializer</a></li>
+        <li><a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/">Google Research blog post on MedGemma 2</a></li>
+        <li><a href="https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/">Google Research blog post on MedGemma 1.5</a></li>
+        <li><a href="https://doi.org/10.7771/2158-4052.1699">"Alumni Spotlight: Chufan Gao,"</a> The Journal of Purdue Undergraduate Research: Vol. 13, Article 52.</li>
+        <li><a href="pages/1.html">Fractal tree generation:</a> I limited it to 50 trees for crashing reasons. Much thanks to <a href="https://euranofshin.github.io/">Eura Shin (PhD Student @ Harvard!)</a> for the base tree generation code!</li>
+        <li><a href="https://chufangao.github.io/ChowTime/">ChowTime</a> Vibe coded restaurant sim.</li>
+    </ul>
+</main>
 
 <script>
     (function () {
+        var root = document.documentElement;
         var btn = document.getElementById('night-toggle');
-        var on = localStorage.getItem('nightMode') === 'on';
-        if (on) {
-            document.body.classList.add('night-mode');
-            btn.textContent = '☀️';
-        }
+        function label() { btn.textContent = root.classList.contains('night') ? '☀️' : '🌙'; }
+        label();
         btn.addEventListener('click', function () {
-            var enabled = document.body.classList.toggle('night-mode');
-            localStorage.setItem('nightMode', enabled ? 'on' : 'off');
-            btn.textContent = enabled ? '☀️' : '🌙';
+            localStorage.setItem('nightMode', root.classList.toggle('night') ? 'on' : 'off');
+            label();
         });
     })();
 </script>
